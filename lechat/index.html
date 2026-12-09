@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nexus Horizon Gaming</title>
+<style>
+  :root{
+    --bg:#05070f;
+    --bg2:#0a0f1e;
+    --panel:#0d1428;
+    --blue:#2563eb;
+    --blue-bright:#3b82f6;
+    --cyan:#22d3ee;
+    --white:#f1f5fb;
+    --muted:#8b99b8;
+    --border:rgba(59,130,246,.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',Inter,system-ui,sans-serif;
+    background:var(--bg);color:var(--white);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--blue);color:#fff}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 5%;
+    background:rgba(5,7,15,.7);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:1px;font-size:15px}
+  .logo b{color:var(--cyan)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;transition:.2s}
+  nav a:hover{color:var(--cyan)}
+  .nav-cta{
+    padding:9px 20px;border:1px solid var(--cyan);border-radius:4px;
+    color:var(--cyan)!important;font-weight:700;transition:.2s;
+  }
+  .nav-cta:hover{background:var(--cyan);color:#04101a!important}
+
+  /* ---------- HERO ---------- */
+  header{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:0 5%;position:relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 20%, rgba(37,99,235,.28), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 20% 80%, rgba(34,211,238,.12), transparent 60%),
+      var(--bg);
+  }
+  header::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(59,130,246,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,.05) 1px, transparent 1px);
+    background-size:56px 56px;pointer-events:none;
+  }
+  .kicker{
+    color:var(--cyan);letter-spacing:4px;font-size:13px;font-weight:700;
+    text-transform:uppercase;margin-bottom:20px;
+  }
+  h1{
+    font-size:clamp(44px,8vw,96px);line-height:1;font-weight:900;
+    letter-spacing:-1px;text-transform:uppercase;
+  }
+  h1 span{
+    background:linear-gradient(90deg,var(--blue-bright),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{max-width:560px;margin:28px 0 40px;color:var(--muted);font-size:17px;line-height:1.7}
+  .btns{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{
+    padding:15px 34px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+    font-size:13px;text-decoration:none;transition:.2s;border-radius:3px;
+  }
+  .btn-solid{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#fff}
+  .btn-solid:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,99,235,.45)}
+  .btn-ghost{border:1px solid var(--border);color:var(--white)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:110px 5%}
+  .sec-head{margin-bottom:56px}
+  .sec-tag{color:var(--cyan);letter-spacing:3px;font-size:12px;font-weight:700;text-transform:uppercase}
+  h2{font-size:clamp(30px,4vw,46px);text-transform:uppercase;letter-spacing:-.5px;margin-top:12px}
+  .sec-head p{color:var(--muted);max-width:640px;margin-top:14px;line-height:1.7}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px;background:var(--border)}
+  .stat{background:var(--bg2);padding:34px 28px}
+  .stat b{display:block;font-size:38px;font-weight:900;
+    background:linear-gradient(90deg,var(--blue-bright),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--muted);font-size:13px;letter-spacing:1px;text-transform:uppercase}
+
+  /* Teams */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .card{
+    background:linear-gradient(160deg,var(--panel),var(--bg2));
+    border:1px solid var(--border);border-radius:6px;padding:30px;
+    transition:.25s;position:relative;overflow:hidden;
+  }
+  .card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 16px 44px rgba(34,211,238,.12)}
+  .card .game{font-size:11px;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;font-weight:700}
+  .card h3{font-size:22px;margin:10px 0 8px;text-transform:uppercase}
+  .card p{color:var(--muted);font-size:14px;line-height:1.6}
+  .card .rank{margin-top:18px;font-size:13px;font-weight:700;color:var(--white)}
+  .card .rank em{color:var(--cyan);font-style:normal}
+
+  /* Roster */
+  .roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px}
+  .player{
+    background:var(--bg2);border:1px solid var(--border);border-radius:6px;
+    padding:26px;text-align:center;transition:.25s;
+  }
+  .player:hover{border-color:var(--cyan);transform:translateY(-4px)}
+  .avatar{
+    width:84px;height:84px;margin:0 auto 16px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),#0a3a8f);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:26px;color:#fff;border:2px solid var(--cyan);
+  }
+  .player b{display:block;font-size:17px}
+  .player small{color:var(--muted);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+
+  /* Matchs */
+  .match{
+    display:grid;grid-template-columns:110px 1fr auto auto;gap:20px;align-items:center;
+    background:var(--bg2);border:1px solid var(--border);border-radius:6px;
+    padding:20px 26px;margin-bottom:12px;transition:.2s;
+  }
+  .match:hover{border-color:var(--blue-bright)}
+  .match .date{color:var(--muted);font-size:13px;font-weight:700}
+  .match .teams{font-weight:800;font-size:16px}
+  .match .vs{color:var(--cyan);font-size:12px;margin:0 10px}
+  .score{font-weight:900;font-size:20px}
+  .win{color:#4ade80}.loss{color:#f87171}
+  .tour{color:var(--muted);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+
+  /* Partners */
+  .partners{display:flex;flex-wrap:wrap;gap:16px}
+  .partner{
+    flex:1 1 180px;text-align:center;padding:28px 20px;
+    border:1px dashed var(--border);border-radius:6px;
+    color:var(--muted);font-weight:800;letter-spacing:2px;text-transform:uppercase;
+    transition:.2s;background:rgba(13,20,40,.4);
+  }
+  .partner:hover{color:var(--cyan);border-color:var(--cyan)}
+
+  /* Join / Recrutement */
+  .join{
+    background:
+      radial-gradient(ellipse 70% 100% at 50% 0%, rgba(37,99,235,.25), transparent 70%),
+      var(--bg2);
+    text-align:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  }
+  .join p{color:var(--muted);max-width:560px;margin:18px auto 36px;line-height:1.7}
+
+  footer{
+    padding:50px 5%;display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:20px;color:var(--muted);font-size:13px;
+  }
+  footer .socials{display:flex;gap:22px}
+  footer .socials a{color:var(--muted);text-decoration:none;letter-spacing:1px;text-transform:uppercase;font-size:12px}
+  footer .socials a:hover{color:var(--cyan)}
+
+  @media(max-width:760px){
+    nav ul{display:none}
+    .match{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 40 40">
+      <polygon points="20,2 38,12 38,28 20,38 2,28 2,12" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+      <polygon points="20,10 30,16 30,24 20,30 10,24 10,16" fill="#2563eb" opacity=".85"/>
+    </svg>
+    NEXUS <b>HORIZON</b>
+  </div>
+  <ul>
+    <li><a href="#equipes">Équipes</a></li>
+    <li><a href="#roster">Roster</a></li>
+    <li><a href="#matchs">Matchs</a></li>
+    <li><a href="#partenaires">Partenaires</a></li>
+    <li><a href="#recrutement" class="nav-cta">Try-outs</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div class="kicker">Structure E-sport · Fondée en 2026 · Paris</div>
+  <h1>Nexus <span>Horizon</span><br>Gaming</h1>
+  <p class="hero-sub">Repousser l'horizon du jeu compétitif. Une structure professionnelle bâtie sur l'excellence, la formation et la performance au plus haut niveau.</p>
+  <div class="btns">
+    <a href="#equipes" class="btn btn-solid">Découvrir nos équipes</a>
+    <a href="#matchs" class="btn btn-ghost">Prochains matchs</a>
+  </div>
+</header>
+
+<!-- STATS -->
+<section style="padding-top:0">
+  <div class="stats">
+    <div class="stat"><b>4</b><span>Sections pro</span></div>
+    <div class="stat"><b>18</b><span>Joueurs sous contrat</span></div>
+    <div class="stat"><b>7</b><span>Titres majeurs</span></div>
+    <div class="stat"><b>1.2M</b><span>Followers cumulés</span></div>
+  </div>
+</section>
+
+<!-- TEAMS -->
+<section id="equipes">
+  <div class="sec-head">
+    <div class="sec-tag">Nos divisions</div>
+    <h2>Équipes professionnelles</h2>
+    <p>Quatre sections compétitives, chacune encadrée par un staff complet : coach, analyste, manager et préparateur mental.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="game">League of Legends</div>
+      <h3>NH · LoL</h3>
+      <p>Notre section phare, engagée dans la LEC. Bootcamps à Paris, preparation data-driven.</p>
+      <div class="rank">Classement : <em>Top 4 LEC</em></div>
+    </div>
+    <div class="card">
+      <div class="game">Valorant</div>
+      <h3>NH · Valo</h3>
+      <p>Équipe VCT EMEA. Un style agressif, une discipline de fer, des rookie formés en interne.</p>
+      <div class="rank">Classement : <em>Top 6 VCT</em></div>
+    </div>
+    <div class="card">
+      <div class="game">Counter-Strike 2</div>
+      <h3>NH · CS2</h3>
+      <p>Le retour de la structure sur CS2 avec un roster international expérimenté.</p>
+      <div class="rank">Classement : <em>Top 15 mondial</em></div>
+    </div>
+    <div class="card">
+      <div class="game">Rocket League</div>
+      <h3>NH · RL</h3>
+      <p>La pépite de la structure : trois jeunes talents propulsés au niveau RLCS en 18 mois.</p>
+      <div class="rank">Classement : <em>Top 3 RLCS EU</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROSTER -->
+<section id="roster" style="background:var(--bg2)">
+  <div class="sec-head">
+    <div class="sec-tag">Section League of Legends</div>
+    <h2>Le roster LEC</h2>
+  </div>
+  <div class="roster">
+    <div class="player"><div class="avatar">KZ</div><b>Kaze</b><small>Top</small></div>
+    <div class="player"><div class="avatar">SHD</div><b>Shadow</b><small>Jungle</small></div>
+    <div class="player"><div class="avatar">MYD</div><b>Mydd</b><small>Mid</small></div>
+    <div class="player"><div class="avatar">VLX</div><b>Velix</b><small>ADC</small></div>
+    <div class="player"><div class="avatar">ORO</div><b>Oro</b><small>Support</small></div>
+  </div>
+</section>
+
+<!-- MATCHS -->
+<section id="matchs">
+  <div class="sec-head">
+    <div class="sec-tag">Calendrier &amp; résultats</div>
+    <h2>Derniers matchs</h2>
+  </div>
+  <div class="match">
+    <div class="date">12 déc.</div>
+    <div class="teams">NH <span class="vs">VS</span> Karmine Corp</div>
+    <div class="score"><span class="win">2</span> : <span class="loss">1</span></div>
+    <div class="tour">LEC Winter · Bo3</div>
+  </div>
+  <div class="match">
+    <div class="date">8 déc.</div>
+    <div class="teams">NH <span class="vs">VS</span> Team Vitality</div>
+    <div class="score"><span class="loss">0</span> : <span class="win">2</span></div>
+    <div class="tour">LEC Winter · Bo3</div>
+  </div>
+  <div class="match">
+    <div class="date">5 déc.</div>
+    <div class="teams">NH <span class="vs">VS</span> G2 Esports</div>
+    <div class="score"><span class="win">2</span> : <span class="loss">0</span></div>
+    <div class="tour">LEC Winter · Bo3</div>
+  </div>
+  <div class="match">
+    <div class="date">19 déc.</div>
+    <div class="teams">NH <span class="vs">VS</span> MAD Lions KOI</div>
+    <div class="score" style="color:var(--cyan)">— : —</div>
+    <div class="tour">LEC Winter · Bo3 · 21:00 CET</div>
+  </div>
+</section>
+
+<!-- PARTENAIRES -->
+<section id="partenaires" style="background:var(--bg2)">
+  <div class="sec-head">
+    <div class="sec-tag">Ils nous soutiennent</div>
+    <h2>Partenaires</h2>
+  </div>
+  <div class="partners">
+    <div class="partner">HyperX</div>
+    <div class="partner">Red Bull</div>
+    <div class="partner">Logitech G</div>
+    <div class="partner">Aorus</div>
+    <div class="partner">Your Partner</div>
+  </div>
+</section>
+
+<!-- RECRUTEMENT -->
+<section id="recrutement" class="join">
+  <div class="sec-tag">Try-outs &amp; staff</div>
+  <h2>Rejoins l'horizon</h2>
+  <p>Nous recrutons en permanence des talents Challenger+, des créateurs de contenu et des profils staff (analyse, médias, partenariats). Envoie ton dossier, on répond à tout le monde.</p>
+  <div class="btns" style="justify-content:center">
+    <a href="#" class="btn btn-solid">Postuler maintenant</a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Nexus Horizon Gaming. Tous droits réservés.</div>
+  <div class="socials">
+    <a href="#">X / Twitter</a><a href="#">Twitch</a><a href="#">YouTube</a><a href="#">Discord</a><a href="#">Instagram</a>
+  </div>
+</footer>
+
+</body>
+</html>

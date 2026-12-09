@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Horizon Gaming (NHG) | Beyond The Horizon</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron, Rajdhani, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nhg: {
+                            black: '#02040A',
+                            navy: '#050A18',
+                            card: '#0A1128',
+                            royal: '#1D4ED8',
+                            cyan: '#00E5FF',
+                            platinum: '#E2E8F0'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Futuristic Scrollbar & Utilities */
+        body {
+            background-color: #02040A;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Futuristic Perspective Grid Background */
+        .bg-cyber-grid {
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+        }
+
+        /* Neon Glows */
+        .neon-text-cyan {
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.6), 0 0 30px rgba(29, 78, 216, 0.4);
+        }
+        .neon-border-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .neon-border-hover:hover {
+            border-color: #00E5FF;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.2), inset 0 0 12px rgba(0, 229, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #02040A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1D4ED8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00E5FF;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-nhg-cyan selection:text-nhg-black">
+
+    <!-- ==================== 1. FIXED NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-nhg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo SVG NHG -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-nhg-royal to-nhg-cyan p-0.5 shadow-lg shadow-nhg-cyan/20 group-hover:shadow-nhg-cyan/50 transition-all">
+                        <div class="w-full h-full bg-nhg-black rounded-[10px] flex items-center justify-center">
+                            <svg class="w-6 h-6 text-nhg-cyan" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 26V6L16 18L26 6V26" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 18V26" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/>
+                                <circle cx="16" cy="6" r="2" fill="#00E5FF"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-orbitron font-extrabold text-lg tracking-wider text-white leading-none">NEXUS HORIZON</span>
+                        <span class="font-rajdhani font-semibold text-xs tracking-[0.25em] text-nhg-cyan">GAMING</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 font-rajdhani font-semibold text-base tracking-wider uppercase">
+                    <a href="#matchs" class="text-nhg-platinum hover:text-nhg-cyan transition-colors">Matchs</a>
+                    <a href="#rosters" class="text-nhg-platinum hover:text-nhg-cyan transition-colors">Équipes</a>
+                    <a href="#shop" class="text-nhg-platinum hover:text-nhg-cyan transition-colors">Shop</a>
+                    <a href="#news" class="text-nhg-platinum hover:text-nhg-cyan transition-colors">News</a>
+                    <a href="#partenaires" class="text-nhg-platinum hover:text-nhg-cyan transition-colors">Partenaires</a>
+                </nav>
+
+                <!-- Right Actions: Cart + Live Stream + Mobile Menu -->
+                <div class="flex items-center gap-3">
+                    <!-- Cart Button -->
+                    <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-nhg-navy border border-white/10 hover:border-nhg-cyan text-white transition-all" aria-label="Ouvrir le panier">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-nhg-cyan text-nhg-black font-orbitron font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center shadow-md shadow-nhg-cyan/40">0</span>
+                    </button>
+
+                    <!-- Live Stream CTA -->
+                    <button onclick="openLiveModal()" class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-nhg-royal/20 border border-nhg-royal hover:border-nhg-cyan hover:bg-nhg-royal/40 text-white font-rajdhani font-bold tracking-wider uppercase text-sm transition-all">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+                        </span>
+                        LIVE STREAM
+                    </button>
+
+                    <!-- Mobile Hamburger -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-nhg-navy border border-white/10 text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-nhg-navy/95 backdrop-blur-xl border-b border-white/10 px-4 py-6 space-y-4">
+            <a href="#matchs" onclick="toggleMobileMenu()" class="block font-rajdhani font-bold text-lg uppercase tracking-wider text-nhg-platinum hover:text-nhg-cyan">Matchs</a>
+            <a href="#rosters" onclick="toggleMobileMenu()" class="block font-rajdhani font-bold text-lg uppercase tracking-wider text-nhg-platinum hover:text-nhg-cyan">Équipes</a>
+            <a href="#shop" onclick="toggleMobileMenu()" class="block font-rajdhani font-bold text-lg uppercase tracking-wider text-nhg-platinum hover:text-nhg-cyan">Shop</a>
+            <a href="#news" onclick="toggleMobileMenu()" class="block font-rajdhani font-bold text-lg uppercase tracking-wider text-nhg-platinum hover:text-nhg-cyan">News</a>
+            <a href="#partenaires" onclick="toggleMobileMenu()" class="block font-rajdhani font-bold text-lg uppercase tracking-wider text-nhg-platinum hover:text-nhg-cyan">Partenaires</a>
+            <button onclick="toggleMobileMenu(); openLiveModal();" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-nhg-royal text-white font-rajdhani font-bold uppercase tracking-wider">
+                <span class="h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                LIVE STREAM
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-nhg-navy bg-cyber-grid">
+        <!-- Ambient Neon Halos -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-nhg-royal/25 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-[350px] h-[350px] bg-nhg-cyan/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+            <!-- Top Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-nhg-royal/15 border border-nhg-cyan/30 text-nhg-cyan font-rajdhani font-semibold text-sm tracking-widest uppercase mb-8">
+                <i class="fa-solid fa-bolt text-xs"></i> Structure E-Sport Tier 1 • Paris / Séoul
+            </div>
+
+            <!-- Main Slogan -->
+            <h1 class="font-orbitron font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-tight mb-6">
+                BEYOND THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-nhg-cyan via-blue-400 to-nhg-royal neon-text-cyan">HORIZON.</span><br>
+                BUILT FOR VICTORY.
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="max-w-2xl mx-auto text-nhg-platinum/80 text-base sm:text-lg leading-relaxed mb-10">
+                Nexus Horizon Gaming réunit l'élite compétitive mondiale sur League of Legends, Valorant, Rocket League et CS2. Discipline, innovation technologique et passion pure.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#rosters" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-nhg-royal to-blue-600 hover:from-blue-600 hover:to-nhg-cyan hover:text-nhg-black text-white font-orbitron font-bold text-sm tracking-wider uppercase shadow-lg shadow-nhg-royal/40 transition-all duration-300">
+                    Découvrir les Rosters
+                </a>
+                <a href="#shop" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-nhg-black/60 border border-nhg-platinum/20 hover:border-nhg-cyan text-white font-orbitron font-bold text-sm tracking-wider uppercase backdrop-blur-sm transition-all duration-300">
+                    Boutique Officielle
+                </a>
+            </div>
+
+            <!-- Stats Strip -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto border-t border-white/10 pt-10">
+                <div>
+                    <div class="font-orbitron font-bold text-3xl text-nhg-cyan">14</div>
+                    <div class="font-rajdhani text-sm uppercase tracking-wider text-nhg-platinum/70 mt-1">Titres Majeurs</div>
+                </div>
+                <div>
+                    <div class="font-orbitron font-bold text-3xl text-white">4</div>
+                    <div class="font-rajdhani text-sm uppercase tracking-wider text-nhg-platinum/70 mt-1">Rosters Pros</div>
+                </div>
+                <div>
+                    <div class="font-orbitron font-bold text-3xl text-nhg-cyan">2.4M+</div>
+                    <div class="font-rajdhani text-sm uppercase tracking-wider text-nhg-platinum/70 mt-1">Fans Mondiaux</div>
+                </div>
+                <div>
+                    <div class="font-orbitron font-bold text-3xl text-white">2026</div>
+                    <div class="font-rajdhani text-sm uppercase tracking-wider text-nhg-platinum/70 mt-1">Saison Élite</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. MATCH CENTER ==================== -->
+    <section id="matchs" class="py-20 bg-nhg-black border-t border-white/5 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="font-rajdhani font-bold text-nhg-cyan tracking-widest uppercase text-sm">Compétition</span>
+                    <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-1">MATCH CENTER</h2>
+                </div>
+                <!-- Tabs -->
+                <div class="inline-flex p-1.5 rounded-xl bg-nhg-navy border border-white/10">
+                    <button onclick="switchMatchTab('upcoming')" id="tab-upcoming" class="px-6 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm bg-nhg-royal text-white transition-all">
+                        À venir
+                    </button>
+                    <button onclick="switchMatchTab('results')" id="tab-results" class="px-6 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm text-nhg-platinum/70 hover:text-white transition-all">
+                        Résultats
+                    </button>
+                </div>
+            </div>
+
+            <!-- Match Cards Grid -->
+            <div id="matches-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. ROSTERS SECTION ==================== -->
+    <section id="rosters" class="py-24 bg-nhg-navy border-t border-white/5 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-rajdhani font-bold text-nhg-cyan tracking-widest uppercase text-sm">Nos Athlètes</span>
+                <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-1 mb-4">ROSTERS OFFICIELS</h2>
+                <p class="text-nhg-platinum/70 text-sm sm:text-base">Sélectionnez une division pour découvrir nos joueurs et leur staff technique.</p>
+            </div>
+
+            <!-- Game Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterRoster('lol')" id="roster-btn-lol" class="roster-tab px-6 py-3 rounded-xl font-rajdhani font-bold uppercase tracking-wider text-sm bg-nhg-royal text-white border border-nhg-cyan shadow-lg shadow-nhg-royal/30 transition-all">
+                    League of Legends
+                </button>
+                <button onclick="filterRoster('valorant')" id="roster-btn-valorant" class="roster-tab px-6 py-3 rounded-xl font-rajdhani font-bold uppercase tracking-wider text-sm bg-nhg-card text-nhg-platinum border border-white/10 hover:border-nhg-cyan transition-all">
+                    Valorant
+                </button>
+                <button onclick="filterRoster('rl')" id="roster-btn-rl" class="roster-tab px-6 py-3 rounded-xl font-rajdhani font-bold uppercase tracking-wider text-sm bg-nhg-card text-nhg-platinum border border-white/10 hover:border-nhg-cyan transition-all">
+                    Rocket League
+                </button>
+            </div>
+
+            <!-- Players Grid -->
+            <div id="roster-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PRO SHOP SECTION ==================== -->
+    <section id="shop" class="py-24 bg-nhg-black border-t border-white/5 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="font-rajdhani font-bold text-nhg-cyan tracking-widest uppercase text-sm">Collection 2026</span>
+                    <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-1">PRO SHOP NHG</h2>
+                </div>
+                <button onclick="toggleCart()" class="inline-flex items-center gap-2 text-nhg-cyan hover:text-white font-rajdhani font-bold uppercase tracking-wider text-sm transition-colors">
+                    Voir mon panier <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. NEWS & VIDEOS ==================== -->
+    <section id="news" class="py-24 bg-nhg-navy border-t border-white/5 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="font-rajdhani font-bold text-nhg-cyan tracking-widest uppercase text-sm">Médias & Communiqués</span>
+                <h2 class="font-orbitron font-bold text-3xl sm:text-4xl text-white mt-1">ACTUALITÉS & VIDÉOS</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- News Card 1 -->
+                <article onclick="openArticleModal('NHG remporte le Split d\'Hiver', 'Après une finale électrique en 5 manches face à nos rivaux historiques, notre roster League of Legends soulève le trophée du Split d\'Hiver 2026 et valide son ticket pour les Masters internationaux.')" class="group cursor-pointer rounded-2xl bg-nhg-card border border-white/10 overflow-hidden neon-border-hover">
+                    <div class="relative h-52 bg-gradient-to-br from-nhg-royal/40 to-nhg-black flex items-center justify-center overflow-hidden">
+                        <i class="fa-solid fa-trophy text-6xl text-nhg-cyan/40 group-hover:scale-110 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-nhg-cyan text-nhg-black font-rajdhani font-bold text-xs uppercase">Victoire</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-nhg-platinum/60 font-rajdhani uppercase tracking-wider mb-2">04 Décembre 2026 • LoL</div>
+                        <h3 class="font-orbitron font-bold text-lg text-white group-hover:text-nhg-cyan transition-colors mb-2">NHG remporte le Split d'Hiver</h3>
+                        <p class="text-sm text-nhg-platinum/70 line-clamp-2">Une performance magistrale de toute l'équipe en grande finale pour décrocher un nouveau titre.</p>
+                    </div>
+                </article>
+
+                <!-- News Card 2 -->
+                <article onclick="openArticleModal('Bienvenue à notre nouveau Roster Valorant', 'Nexus Horizon Gaming est fier de dévoiler sa nouvelle line-up Valorant pour la saison 2026, mêlant jeunes prodiges européens et expérience internationale.')" class="group cursor-pointer rounded-2xl bg-nhg-card border border-white/10 overflow-hidden neon-border-hover">
+                    <div class="relative h-52 bg-gradient-to-br from-blue-900/50 to-nhg-black flex items-center justify-center overflow-hidden">
+                        <i class="fa-solid fa-crosshairs text-6xl text-nhg-cyan/40 group-hover:scale-110 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-nhg-royal text-white font-rajdhani font-bold text-xs uppercase">Mercato</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-nhg-platinum/60 font-rajdhani uppercase tracking-wider mb-2">28 Novembre 2026 • Valorant</div>
+                        <h3 class="font-orbitron font-bold text-lg text-white group-hover:text-nhg-cyan transition-colors mb-2">Bienvenue à notre nouveau Roster Valorant</h3>
+                        <p class="text-sm text-nhg-platinum/70 line-clamp-2">Découvrez les 5 joueurs et le coach qui porteront nos couleurs sur la scène VCT.</p>
+                    </div>
+                </article>
+
+                <!-- News Card 3 -->
+                <article onclick="openArticleModal('Inside Nexus : Le Bootcamp', 'Plongez dans les coulisses de notre centre d\'entraînement haute performance à Paris : préparation mentale, analyse de VOD et cohésion d\'équipe.')" class="group cursor-pointer rounded-2xl bg-nhg-card border border-white/10 overflow-hidden neon-border-hover">
+                    <div class="relative h-52 bg-gradient-to-br from-cyan-900/40 to-nhg-black flex items-center justify-center overflow-hidden">
+                        <div class="w-16 h-16 rounded-full bg-nhg-cyan/20 border border-nhg-cyan flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-play text-2xl text-nhg-cyan ml-1"></i>
+                        </div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-white/10 backdrop-blur-md text-white font-rajdhani font-bold text-xs uppercase">Documentaire • 18:40</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-nhg-platinum/60 font-rajdhani uppercase tracking-wider mb-2">19 Novembre 2026 • NHG TV</div>
+                        <h3 class="font-orbitron font-bold text-lg text-white group-hover:text-nhg-cyan transition-colors mb-2">Inside Nexus : Le Bootcamp</h3>
+                        <p class="text-sm text-nhg-platinum/70 line-clamp-2">Immersion totale avec nos joueurs avant le début des playoffs européens.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. PARTNERS & SPONSORS ==================== -->
+    <section id="partenaires" class="py-16 bg-nhg-black border-t border-white/5 reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="font-rajdhani font-bold text-xs uppercase tracking-[0.3em] text-nhg-platinum/50 mb-10">Ils propulsent Nexus Horizon Gaming</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center opacity-75">
+                <!-- HyperTech -->
+                <div class="flex items-center gap-2.5 text-nhg-platinum hover:text-nhg-cyan transition-colors cursor-pointer">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span class="font-orbitron font-bold text-lg tracking-wider">HYPERTECH</span>
+                </div>
+                <!-- Pulse Energy -->
+                <div class="flex items-center gap-2.5 text-nhg-platinum hover:text-nhg-cyan transition-colors cursor-pointer">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    <span class="font-orbitron font-bold text-lg tracking-wider">PULSE ENERGY</span>
+                </div>
+                <!-- CyberGear -->
+                <div class="flex items-center gap-2.5 text-nhg-platinum hover:text-nhg-cyan transition-colors cursor-pointer">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m-2-2v4m7-2h2m2 0h.01"/></svg>
+                    <span class="font-orbitron font-bold text-lg tracking-wider">CYBERGEAR</span>
+                </div>
+                <!-- NovaCloud -->
+                <div class="flex items-center gap-2.5 text-nhg-platinum hover:text-nhg-cyan transition-colors cursor-pointer">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                    <span class="font-orbitron font-bold text-lg tracking-wider">NOVACLOUD</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER & NEWSLETTER ==================== -->
+    <footer class="bg-nhg-navy border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div>
+                    <div class="font-orbitron font-extrabold text-xl text-white tracking-wider mb-3">NEXUS HORIZON GAMING</div>
+                    <p class="text-sm text-nhg-platinum/70 leading-relaxed mb-6">
+                        Structure E-sport professionnelle fondée sur l'excellence, la performance et l'innovation. Rejoignez le mouvement.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-nhg-black border border-white/10 flex items-center justify-center text-nhg-platinum hover:text-nhg-cyan hover:border-nhg-cyan transition-all"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-nhg-black border border-white/10 flex items-center justify-center text-nhg-platinum hover:text-nhg-cyan hover:border-nhg-cyan transition-all"><i class="fa-brands fa-twitch"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-nhg-black border border-white/10 flex items-center justify-center text-nhg-platinum hover:text-nhg-cyan hover:border-nhg-cyan transition-all"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-nhg-black border border-white/10 flex items-center justify-center text-nhg-platinum hover:text-nhg-cyan hover:border-nhg-cyan transition-all"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-rajdhani font-bold uppercase tracking-wider text-white mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm text-nhg-platinum/70">
+                        <li><a href="#matchs" class="hover:text-nhg-cyan transition-colors">Match Center</a></li>
+                        <li><a href="#rosters" class="hover:text-nhg-cyan transition-colors">Nos Équipes</a></li>
+                        <li><a href="#shop" class="hover:text-nhg-cyan transition-colors">Boutique Officielle</a></li>
+                        <li><a href="#news" class="hover:text-nhg-cyan transition-colors">Actualités & Médias</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-rajdhani font-bold uppercase tracking-wider text-white mb-4">Newsletter NHG</h4>
+                    <p class="text-sm text-nhg-platinum/70 mb-4">Recevez les alertes matchs, drops exclusifs et annonces mercato.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" id="newsletter-email" required placeholder="votre@email.com" class="flex-1 px-4 py-3 rounded-xl bg-nhg-black border border-white/15 text-white text-sm focus:outline-none focus:border-nhg-cyan">
+                        <button type="submit" class="px-5 py-3 rounded-xl bg-nhg-royal hover:bg-nhg-cyan hover:text-nhg-black text-white font-rajdhani font-bold uppercase tracking-wider text-sm transition-all">
+                            S'inscrire
+                        </button>
+                    </form>
+                    <p id="newsletter-msg" class="hidden mt-3 text-xs font-medium text-nhg-cyan"></p>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-nhg-platinum/50 gap-4">
+                <p>&copy; 2026 Nexus Horizon Gaming (NHG). Tous droits réservés.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white">Mentions Légales</a>
+                    <a href="#" class="hover:text-white">Confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE CART DRAWER ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-nhg-navy border-l border-white/10 p-6 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                    <h3 class="font-orbitron font-bold text-lg text-white">VOTRE PANIER</h3>
+                    <button onclick="toggleCart()" class="p-2 text-nhg-platinum hover:text-nhg-cyan"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                <div id="cart-items" class="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+                    <!-- Cart items rendered here -->
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-4">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="font-rajdhani uppercase tracking-wider text-nhg-platinum/70">Total</span>
+                    <span id="cart-total" class="font-orbitron font-bold text-2xl text-nhg-cyan">0.00 €</span>
+                </div>
+                <button onclick="checkoutCart()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-nhg-royal to-nhg-cyan text-nhg-black font-orbitron font-bold text-sm uppercase tracking-wider hover:opacity-90 transition-opacity">
+                    Valider la commande
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM MODAL (LIVE STREAM / ARTICLE / CHECKOUT) ==================== -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="relative z-10 w-full max-w-lg rounded-2xl bg-nhg-card border border-nhg-cyan/40 p-6 sm:p-8 shadow-2xl shadow-nhg-cyan/10">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-nhg-platinum/70 hover:text-nhg-cyan"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div id="modal-badge" class="inline-block px-3 py-1 rounded-lg bg-nhg-royal/30 text-nhg-cyan font-rajdhani font-bold text-xs uppercase tracking-wider mb-3"></div>
+            <h3 id="modal-title" class="font-orbitron font-bold text-xl sm:text-2xl text-white mb-3"></h3>
+            <p id="modal-body" class="text-sm sm:text-base text-nhg-platinum/80 leading-relaxed mb-6"></p>
+            <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-nhg-royal hover:bg-nhg-cyan hover:text-nhg-black text-white font-rajdhani font-bold uppercase tracking-wider transition-all">
+                Fermer
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. DATA: MATCHES ---
+        const matchesData = {
+            upcoming: [
+                { game: 'League of Legends', league: 'LEC Winter', opponent: 'Karmine Corp', oppTag: 'KC', time: 'Aujourd\'hui • 20:00', live: true },
+                { game: 'Valorant', league: 'VCT EMEA', opponent: 'Team Vitality', oppTag: 'VIT', time: 'Demain • 18:30', live: false },
+                { game: 'Rocket League', league: 'RLCS Major', opponent: 'Gentle Mates', oppTag: 'M8', time: '12 Déc • 17:00', live: false },
+                { game: 'CS2', league: 'ESL Pro League', opponent: 'T1', oppTag: 'T1', time: '14 Déc • 21:00', live: false }
+            ],
+            results: [
+                { game: 'League of Legends', league: 'LEC Winter', opponent: 'G2 Esports', oppTag: 'G2', score: '2 - 1', win: true },
+                { game: 'Valorant', league: 'VCT EMEA', opponent: 'Fnatic', oppTag: 'FNC', score: '2 - 0', win: true },
+                { game: 'Rocket League', league: 'RLCS Open', opponent: 'Team BDS', oppTag: 'BDS', score: '3 - 4', win: false },
+                { game: 'CS2', league: 'BLAST Premier', opponent: 'NAVI', oppTag: 'NAVI', score: '2 - 0', win: true }
+            ]
+        };
+
+        function switchMatchTab(tab) {
+            const btnUp = document.getElementById('tab-upcoming');
+            const btnRes = document.getElementById('tab-results');
+            if (tab === 'upcoming') {
+                btnUp.className = 'px-6 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm bg-nhg-royal text-white transition-all';
+                btnRes.className = 'px-6 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm text-nhg-platinum/70 hover:text-white transition-all';
+            } else {
+                btnRes.className = 'px-6 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm bg-nhg-royal text-white transition-all';
+                btnUp.className = 'px-6 py-2.5 rounded-lg font-rajdhani font-bold uppercase tracking-wider text-sm text-nhg-platinum/70 hover:text-white transition-all';
+            }
+
+            const container = document.getElementById('matches-container');
+            container.innerHTML = matchesData[tab].map(m => `
+                <div class="rounded-2xl bg-nhg-card border border-white/10 p-5 neon-border-hover flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-xs font-rajdhani uppercase tracking-wider text-nhg-platinum/60 mb-4">
+                        <span>${m.game}</span>
+                        <span class="text-nhg-cyan">${m.league}</span>
+                    </div>
+                    <div class="flex items-center justify-between my-3">
+                        <div class="flex flex-col items-center w-1/3">
+                            <div class="w-12 h-12 rounded-xl bg-nhg-royal/20 border border-nhg-cyan/40 flex items-center justify-center font-orbitron font-bold text-nhg-cyan">NHG</div>
+                            <span class="text-xs font-rajdhani font-bold mt-1.5 text-white">NHG</span>
+                        </div>
+                        <div class="text-center w-1/3">
+                            ${tab === 'upcoming' 
+                                ? `<span class="font-orbitron font-bold text-sm text-nhg-platinum/50">VS</span>` 
+                                : `<span class="font-orbitron font-bold text-xl ${m.win ? 'text-nhg-cyan' : 'text-red-400'}">${m.score}</span>`
+                            }
+                        </div>
+                        <div class="flex flex-col items-center w-1/3">
+                            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center font-orbitron font-bold text-white">${m.oppTag}</div>
+                            <span class="text-xs font-rajdhani font-bold mt-1.5 text-nhg-platinum/80 truncate max-w-full">${m.opponent}</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                        ${tab === 'upcoming' 
+                            ? `<span class="text-xs text-nhg-platinum/70">${m.time}</span>
+                               ${m.live ? `<button onclick="openLiveModal()" class="px-2.5 py-1 rounded-md bg-red-500/20 border border-red-500/50 text-red-400 font-rajdhani font-bold text-xs uppercase animate-pulse">Watch Live</button>` : `<span class="text-xs text-nhg-cyan font-rajdhani uppercase font-bold">BO3</span>`}`
+                            : `<span class="text-xs font-rajdhani uppercase font-bold ${m.win ? 'text-emerald-400' : 'text-red-400'}">${m.win ? 'Victoire NHG' : 'Défaite'}</span>
+                               <span class="text-xs text-nhg-platinum/50">Terminé</span>`
+                        }
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 2. DATA: ROSTERS ---
+        const rostersData = {
+            lol: [
+                { nick: 'Kaelen', name: 'Lucas Moreau', role: 'Top Laner', flag: '🇫🇷', init: 'KA' },
+                { nick: 'Vexx', name: 'Min-jun Park', role: 'Jungler', flag: '🇰🇷', init: 'VX' },
+                { nick: 'Zephyr', name: 'Lukas Weber', role: 'Mid Laner', flag: '🇩🇪', init: 'ZP' },
+                { nick: 'Sora', name: 'Antoine Lefèvre', role: 'ADC', flag: '🇫🇷', init: 'SR' },
+                { nick: 'Nox', name: 'Henrik Lindqvist', role: 'Support', flag: '🇸🇪', init: 'NX' },
+                { nick: 'Coach Atlas', name: 'Marc-Antoine Roy', role: 'Head Coach', flag: '🇫🇷', init: 'AT', coach: true }
+            ],
+            valorant: [
+                { nick: 'CypherX', name: 'Hugo Bernard', role: 'Duelist', flag: '🇫🇷', init: 'CX' },
+                { nick: 'Aegis', name: 'Matteo Rossi', role: 'Initiator', flag: '🇮🇹', init: 'AG' },
+                { nick: 'Kuro', name: 'Kenji Sato', role: 'Controller', flag: '🇯🇵', init: 'KR' },
+                { nick: 'Valkyr', name: 'Elena Novak', role: 'Sentinel', flag: '🇵🇱', init: 'VK' },
+                { nick: 'Pulse', name: 'Thomas Dubois', role: 'Flex', flag: '🇧🇪', init: 'PL' },
+                { nick: 'Coach Vane', name: 'David Kim', role: 'Head Coach', flag: '🇰🇷', init: 'VN', coach: true }
+            ],
+            rl: [
+                { nick: 'Aero', name: 'Nathan Girard', role: 'Striker', flag: '🇫🇷', init: 'AR' },
+                { nick: 'Boosty', name: 'Samir Benali', role: 'Midfield', flag: '🇫🇷', init: 'BS' },
+                { nick: 'Titan', name: 'Liam O\'Connor', role: 'Defender', flag: '🇬🇧', init: 'TT' },
+                { nick: 'Coach Nova', name: 'Julien Mercier', role: 'Head Coach', flag: '🇫🇷', init: 'NV', coach: true }
+            ]
+        };
+
+        function filterRoster(game) {
+            document.querySelectorAll('.roster-tab').forEach(btn => {
+                btn.className = 'roster-tab px-6 py-3 rounded-xl font-rajdhani font-bold uppercase tracking-wider text-sm bg-nhg-card text-nhg-platinum border border-white/10 hover:border-nhg-cyan transition-all';
+            });
+            document.getElementById(`roster-btn-${game}`).className = 'roster-tab px-6 py-3 rounded-xl font-rajdhani font-bold uppercase tracking-wider text-sm bg-nhg-royal text-white border border-nhg-cyan shadow-lg shadow-nhg-royal/30 transition-all';
+
+            const grid = document.getElementById('roster-grid');
+            grid.innerHTML = rostersData[game].map(p => `
+                <div class="rounded-2xl bg-nhg-card border border-white/10 p-6 neon-border-hover flex items-center gap-5">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${p.coach ? 'from-nhg-platinum/20 to-nhg-black border-nhg-platinum/40' : 'from-nhg-royal/40 to-nhg-cyan/20 border-nhg-cyan/50'} border flex items-center justify-center shrink-0">
+                        <span class="font-orbitron font-bold text-xl text-white">${p.init}</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <span class="font-rajdhani font-bold text-xs uppercase tracking-wider ${p.coach ? 'text-nhg-platinum/70' : 'text-nhg-cyan'}">${p.role}</span>
+                            <span class="text-lg" title="Nationalité">${p.flag}</span>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-white truncate mt-0.5">${p.nick}</h3>
+                        <p class="text-xs text-nhg-platinum/60 truncate">${p.name}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 3. DATA: PRO SHOP & CART ---
+        const products = [
+            { id: 1, name: 'Maillot Officiel Pro 2026', price: 79.90, icon: 'fa-shirt', sizes: ['S', 'M', 'L', 'XL'] },
+            { id: 2, name: 'Hoodie Horizon Élite', price: 89.90, icon: 'fa-vest', sizes: ['S', 'M', 'L', 'XL'] },
+            { id: 3, name: 'Tapis de Souris XL NHG', price: 34.90, icon: 'fa-computer-mouse', sizes: ['XL (90x40cm)'] },
+            { id: 4, name: 'Casquette Tactique NHG', price: 29.90, icon: 'fa-hat-cowboy', sizes: ['Unique'] }
+        ];
+
+        let cart = [];
+
+        function renderShop() {
+            const grid = document.getElementById('shop-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="rounded-2xl bg-nhg-card border border-white/10 p-5 neon-border-hover flex flex-col justify-between">
+                    <div>
+                        <div class="h-44 rounded-xl bg-gradient-to-br from-nhg-navy to-nhg-black border border-white/5 flex items-center justify-center mb-4">
+                            <i class="fa-solid ${p.icon} text-5xl text-nhg-cyan/80"></i>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-base text-white mb-1">${p.name}</h3>
+                        <div class="font-rajdhani font-bold text-xl text-nhg-cyan mb-3">${p.price.toFixed(2)} €</div>
+                    </div>
+                    <div class="space-y-3">
+                        <select id="size-${p.id}" class="w-full px-3 py-2 rounded-lg bg-nhg-black border border-white/15 text-xs text-white focus:outline-none focus:border-nhg-cyan">
+                            ${p.sizes.map(s => `<option value="${s}">Taille : ${s}</option>`).join('')}
+                        </select>
+                        <button onclick="addToCart(${p.id})" class="w-full py-2.5 rounded-xl bg-nhg-royal hover:bg-nhg-cyan hover:text-nhg-black text-white font-rajdhani font-bold uppercase tracking-wider text-sm transition-all">
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = document.getElementById(`size-${productId}`).value;
+            const existing = cart.find(item => item.id === productId && item.size === size);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, size, qty: 1 });
+            }
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const itemsContainer = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            totalEl.textContent = `${totalPrice.toFixed(2)} €`;
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `<p class="text-sm text-nhg-platinum/50 text-center py-10">Votre panier est vide.</p>`;
+            } else {
+                itemsContainer.innerHTML = cart.map((item, idx) => `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-nhg-black border border-white/10">
+                        <div>
+                            <div class="font-orbitron font-bold text-xs text-white">${item.name}</div>
+                            <div class="text-xs text-nhg-platinum/60 mt-0.5">Taille: ${item.size} • Qté: ${item.qty}</div>
+                            <div class="text-xs font-bold text-nhg-cyan mt-1">${(item.price * item.qty).toFixed(2)} €</div>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" class="p-2 text-red-400 hover:text-red-300"><i class="fa-solid fa-trash text-sm"></i></button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCart(forceOpen = false) {
+            const drawer = document.getElementById('cart-drawer');
+            if (forceOpen) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) return;
+            toggleCart();
+            cart = [];
+            updateCartUI();
+            openModal('Commande Confirmée', 'Boutique NHG', 'Merci pour votre soutien ! Votre commande a été enregistrée et sera expédiée depuis notre entrepôt parisien sous 24h.');
+        }
+
+        // --- 4. MODALS & NAVIGATION ---
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function openLiveModal() {
+            openModal('NHG vs Karmine Corp — LEC Winter', 'EN DIRECT • TWITCH.TV/NHG', 'Le match est actuellement en cours ! Rejoignez plus de 45 000 spectateurs pour soutenir Nexus Horizon Gaming dans ce BO3 décisif.');
+        }
+
+        function openArticleModal(title, content) {
+            openModal(title, 'ACTUALITÉ NHG', content);
+        }
+
+        function openModal(title, badge, body) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-badge').textContent = badge;
+            document.getElementById('modal-body').textContent = body;
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const msg = document.getElementById('newsletter-msg');
+            msg.textContent = `Merci ! ${emailInput.value} est bien inscrit à la newsletter NHG.`;
+            msg.classList.remove('hidden');
+            emailInput.value = '';
+        }
+
+        // --- 5. SCROLL REVEAL & INIT ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        window.onload = () => {
+            switchMatchTab('upcoming');
+            filterRoster('lol');
+            renderShop();
+            updateCartUI();
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        };
+    </script>
+</body>
+</html>

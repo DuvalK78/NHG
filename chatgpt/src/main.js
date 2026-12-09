@@ -1,5 +1,5 @@
-import './style.css';
-import { divisions, matches, articles } from './data.js';
+import 'style.css';
+import { divisions, matches, articles } from 'data.js';
 
 const divisionGrid = document.querySelector('#division-grid');
 divisionGrid.innerHTML = divisions.map(item => `
